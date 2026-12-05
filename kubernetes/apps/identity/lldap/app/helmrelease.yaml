@@ -23,7 +23,7 @@ spec:
               # root to fix permissions before dropping privileges, which
               # conflicts with runAsNonRoot below.
               repository: ghcr.io/lldap/lldap
-              tag: v0.6.3-alpine-rootless
+              tag: v0.6.4-alpine-rootless
             env:
               LLDAP_LDAP_PORT: &ldapPort 3890
               LLDAP_HTTP_PORT: &httpPort 17170
