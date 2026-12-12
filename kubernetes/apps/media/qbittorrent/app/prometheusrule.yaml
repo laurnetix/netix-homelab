@@ -106,7 +106,7 @@ spec:
         # Firewalled means peers cannot open connections INBOUND: qBittorrent
         # still works, but only with peers that dial out to it, which measurably
         # hurts seeding and therefore ratio on private trackers. In practice it
-        # means the router's TCP+UDP 50413 forward to 192.168.0.252 has stopped
+        # means the router's TCP+UDP 50413 forward to 192.168.0.249 has stopped
         # working - which is exactly the kind of thing a router firmware update
         # or an ISP router swap silently undoes. Long fuse: a brief firewalled
         # state right after a pod reschedule is normal.
@@ -118,7 +118,7 @@ spec:
             summary: >-
               qBittorrent has been firewalled for 2h - inbound peer connections
               are not arriving; check the router port-forward of TCP+UDP 50413
-              to 192.168.0.252
+              to 192.168.0.249
           labels:
             severity: warning
 
