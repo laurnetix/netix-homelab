@@ -1,0 +1,35 @@
+---
+# Login identity for Headlamp, the same model the old Kubernetes Dashboard
+# used (dashboard-admin): a cluster-admin ServiceAccount whose token is pasted
+# into the Headlamp login page. Get the token with:
+#   kubectl -n observability get secret headlamp-admin-token \
+#     -o jsonpath='{.data.token}' | base64 -d
+# The token never expires; delete the Secret to rotate it (the controller
+# recreates the token data). Headlamp is internal-only (envoy-internal), so the
+# token is the only gate. Swap this for Authelia OIDC later if wanted; that
+# needs the kube-apiserver to trust Authelia as an OIDC issuer (Talos config).
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: headlamp-admin
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: headlamp-admin-token
+  annotations:
+    kubernetes.io/service-account.name: headlamp-admin
+type: kubernetes.io/service-account-token
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: headlamp-admin
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-admin
+subjects:
+  - kind: ServiceAccount
+    name: headlamp-admin
+    namespace: observability

@@ -1,0 +1,19 @@
+---
+# Upstream (kubernetes-sigs/headlamp) only publishes a classic Helm repo, so
+# this uses the home-operations OCI mirror. The mirror deprecates a chart once
+# upstream ships OCI and prunes it ~6 months later; watch for a
+# "feat: deprecate headlamp" commit in home-operations/charts-mirror and move
+# to the official OCI chart before then (cilium and kubernetes-dashboard were
+# lost this way in 2026).
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: headlamp
+spec:
+  interval: 15m
+  layerSelector:
+    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
+    operation: copy
+  ref:
+    tag: 0.46.0
+  url: oci://ghcr.io/home-operations/charts-mirror/headlamp
