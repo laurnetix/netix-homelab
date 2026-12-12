@@ -10,4 +10,4 @@ components:
 resources:
   - ./namespace.yaml
   - ./echo/ks.yaml
-  - ./dashboard/ks.yaml
+#  - ./dashboard/ks.yaml
