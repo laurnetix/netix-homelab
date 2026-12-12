@@ -33,7 +33,7 @@ spec:
               # adds a share_limits_mode column (with a default) that 5.2.3
               # ignores.
               repository: ghcr.io/home-operations/qbittorrent
-              tag: 5.2.3
+              tag: 5.3.1
             env:
               QBT_WEBUI_PORT: &port 8080
               # Fixed torrent listening port. Must match any router port-forward
